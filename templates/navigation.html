@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="{% url 'book-list' %}">Books App</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Models
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'book-list' %}">Book</a></li>
+            <li><a class="dropdown-item" href="{% url 'author-list' %}">Author</a></li>
+            {% comment %} <li><a class="dropdown-item" href="{% url 'brand-list' %}">Brand</a></li>
+            <li><a class="dropdown-item" href="{% url 'category-list' %}">Category</a></li> {% endcomment %}
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-sm btn-outline-dark" href="{% url 'admin:index' %}">Admin</a>
+    </div>
+  </div>
+</nav>

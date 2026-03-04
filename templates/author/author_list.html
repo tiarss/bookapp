@@ -1,0 +1,66 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<div class="container py-4">
+  <div
+    class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3"
+  >
+    <div>
+      <h1 class="h3 mb-1">Author list</h1>
+      <p class="text-muted mb-0">Manage your active authors</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'book-trash' %}"
+        >View Trash</a
+      >
+      <a class="btn btn-primary btn-sm" href="{% url 'author-add' %}"
+        >Add Author</a
+      >
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">biography</th>
+            <th scope="col">birth date</th>
+            <th scope="col" class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for author in authors %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td class="fw-semibold">{{ author.name }}</td>
+            <td>{{ author.biography|default:"-" }}</td>
+            <td>{{ author.birth_date|default:"-" }}</td>
+            <td class="text-end">
+              {% comment %} <a
+                class="btn btn-outline-primary btn-sm"
+                href="{% url 'book-edit' book.pk %}"
+                >Edit</a
+              > {% endcomment %}
+              <a
+                class="btn btn-outline-danger btn-sm"
+                href="{% url 'author-delete' author.pk %}"
+                >Delete</a
+              >
+            </td> 
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="text-center text-muted py-4">
+              No authors available.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock content %}
